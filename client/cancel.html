@@ -1,40 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" type="text/css" href="css/cancel.css" />
-    <link rel="icon" type="image/x-icon" href="assets/icon.svg" />
-    <title>Something went wrong!</title>
-  </head>
-  <body>
-    <div class="navbar">
-      <a class="nav-content" href="https://kubesimplify.com/" target="_blank">
-        <img src="assets/logo.svg" alt="" height="60" width="350" />
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Cancelled | Pet Cart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .centered-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 70vh;
+      text-align: center;
+    }
+
+    .error-icon {
+      color: #c40000;
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .message-title {
+      font-size: 24px;
+      color: #0f1111;
+      margin-bottom: 10px;
+    }
+
+    .message-desc {
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .btn-continue {
+      background-color: #ffd814;
+      border: 1px solid #fcd200;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      text-decoration: none;
+      color: #0f1111;
+      box-shadow: 0 2px 5px rgba(15, 17, 17, .15);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="nav-left">
+      <a href="/" class="logo">
+        <span class="logo-text">Pet<span class="logo-highlight">Cart</span> <i class="fa-solid fa-paw"></i></span>
       </a>
     </div>
+  </header>
 
-    <div class="container">
-      <div class="box">
-        <div class="title">
-          <h1>Error ⚠️</h1>
-        </div>
-        <img src="assets/error.svg" />
-        <p style="margin-bottom: 12px">Oops! Something went wrong</p>
-        <div class="button">
-          <input type="button" value="Try Again" id="try-again-btn" />
-        </div>
-      </div>
-    </div>
+  <main class="main-content centered-container">
+    <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+    <h1 class="message-title">Checkout Cancelled</h1>
+    <p class="message-desc">Your order has not been placed. Your cart has been saved.</p>
+    <a href="/" class="btn-continue">Return to Cart</a>
+  </main>
+</body>
 
-    <script>
-      var btn = document.getElementById("try-again-btn");
-      var domain = "http://localhost:3000";
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
-
-        location.href = domain;
-      });
-    </script>
-  </body>
 </html>

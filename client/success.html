@@ -1,66 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" type="text/css" href="css/success.css" />
-    <link rel="icon" type="image/x-icon" href="assets/icon.svg" />
-    <title>Thanks for purchasing!</title>
-  </head>
-  <body>
-    <div class="navbar">
-      <a class="nav-content" href="https://kubesimplify.com/" target="_blank">
-        <img src="assets/logo.svg" alt="" height="60" width="350" />
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Successful | Pet Cart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .centered-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 70vh;
+      text-align: center;
+    }
+
+    .success-icon {
+      color: #067d62;
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .message-title {
+      font-size: 24px;
+      color: #0f1111;
+      margin-bottom: 10px;
+    }
+
+    .message-desc {
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .btn-continue {
+      background-color: #ffd814;
+      border: 1px solid #fcd200;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      text-decoration: none;
+      color: #0f1111;
+      box-shadow: 0 2px 5px rgba(15, 17, 17, .15);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="nav-left">
+      <a href="/" class="logo">
+        <span class="logo-text">Pet<span class="logo-highlight">Cart</span> <i class="fa-solid fa-paw"></i></span>
       </a>
     </div>
+  </header>
 
-    <div class="container">
-      <div class="box">
-        <div class="title">
-          <h1>Success 🎉</h1>
-        </div>
-        <img src="assets/success.svg" />
-        <p style="margin-bottom: 12px">
-          Thank you for purchasing! <br />
-          We'll email you the workshop and joining details, shortly.
-        </p>
-        <p>
-          If you do not receive our mail or have any questions, please email at
-          <a href="mailto:orders@example.com">kubesimplify@gmail.com</a>
-        </p>
-        <div class="button">
-          <input type="button" value="Home" id="home-btn" />
-        </div>
-      </div>
-    </div>
+  <main class="main-content centered-container">
+    <i class="fa-solid fa-circle-check success-icon"></i>
+    <h1 class="message-title">Thank you, your order has been placed.</h1>
+    <p class="message-desc">An email confirmation has been sent to you.</p>
+    <a href="/" class="btn-continue">Continue Shopping</a>
+  </main>
+</body>
 
-    <pre class="json" id="session-data"></pre>
-
-    <!-- Js file here -->
-    <script>
-      var sessionData = document.getElementById("session-data");
-
-      // pulling the session-id out of the search bar (that we are getting on the browser)
-      var params = new URLSearchParams(window.location.search);
-      var id = params.get("id");
-
-      fetch("/checkout-session?id=" + id)
-        .then((response) => response.json())
-        .then((session) => {
-          // formatting the JSON we want back:
-          sessionData.innerText = JSON.stringify(session, null, 2);
-        })
-        .catch((error) => {
-          console.error("Error:", error);
-        });
-
-      var btn = document.getElementById("home-btn");
-      var domain = "http://localhost:3000";
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
-
-        location.href = domain;
-      });
-    </script>
-  </body>
 </html>
